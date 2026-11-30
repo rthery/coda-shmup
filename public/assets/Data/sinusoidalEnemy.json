@@ -1,0 +1,12 @@
+{
+  "spawnIntervalMs": 5000,
+  "movement": {
+    "verticalSpeed": 0.2,
+    "horizontalAmplitude": 120,
+    "horizontalFrequency": 0.003
+  },
+  "weapon": {
+    "bulletCount": 5,
+    "spreadAngleDegrees": 30
+  }
+}
