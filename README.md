@@ -1,6 +1,11 @@
 # Coda Shmup
 This is the base project used as teaching material for the gamedev module at Coda
 
+## Fait par
+- Mamadou Collin TOURE
+- Pierre CESSOT
+- Samir MAMA
+
 ## Suivre le cours commit par commit
 Il faut Node.js 24 (LTS) ou plus récent : vérifiez avec `node -v`.
 

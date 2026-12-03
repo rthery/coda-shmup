@@ -1,0 +1,20 @@
+{
+  "sineEnemy": {
+    "texture": "ufoGreen",
+    "health": 2,
+    "spawn": {
+      "delay": 4000,
+      "maxActive": 3
+    },
+    "movement": {
+      "speed": 0.15,
+      "amplitude": 200,
+      "frequency": 0.5
+    },
+    "spreadShot": {
+      "count": 5,
+      "angle": 60,
+      "delay": 2500
+    }
+  }
+}
