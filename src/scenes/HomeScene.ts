@@ -33,6 +33,7 @@ export default class HomeScene extends Phaser.Scene {
         this.load.image('bg', 'Backgrounds/darkPurple.png');
         this.load.image('planet', 'Planets/planet00.png');
         this.load.atlas('sprites', 'Spritesheet/gameSprites.png', 'Spritesheet/gameSprites.json');
+        this.load.json('enemiesConfig', 'Data/SpecialEnemy.json');
         this.load.bitmapFont('future-bmp', 'Fonts/kenvector_future.png', 'Fonts/kenvector_future.xml');
         this.load.font('future', 'Fonts/kenvector_future.ttf');
         this.load.json('playerShips', 'Data/playerShips.json');
@@ -54,7 +55,5 @@ export default class HomeScene extends Phaser.Scene {
             this.scene.launch(GameConstants.SceneKeys.MAIN_UI);
             this.scene.start(GameConstants.SceneKeys.MAIN_GAME);
         });
-
-        console.log("HomeScene created");
     }
 }

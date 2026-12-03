@@ -12,15 +12,14 @@ export default class Enemy extends Entity {
         speed: 512,
         damage: 1,
     };
-    private _shootTimerConfig: Phaser.Types.Time.TimerEventConfig;
-    private _shootTimer: Phaser.Time.TimerEvent;
+    protected _shootTimerConfig: Phaser.Types.Time.TimerEventConfig;
+    protected _shootTimer: Phaser.Time.TimerEvent;
 
     public init(bulletsGroup: Phaser.Physics.Arcade.Group) {
         this.addComponent(new Health(1, this));
         this.addComponent(new Movement(0.2));
         this.addComponent(new Weapon(bulletsGroup, this._bulletData));
 
-        // Listen once per enemy, not on every enable(): pooled enemies are reused many times
         const health = this.getComponent(Health);
         health?.on(Health.CHANGE_EVENT, () => {
             this.setTintFill(0xffffff);
@@ -50,7 +49,6 @@ export default class Enemy extends Entity {
         };
         this._shootTimer = this.scene.time.addEvent(this._shootTimerConfig);
 
-        // Create animation when enemy is about to shoot in the global animation manager
         if (!this.scene.anims.exists('ufoShoot')) {
             this.scene.anims.create({
                 key: 'ufoShoot',
@@ -70,7 +68,6 @@ export default class Enemy extends Entity {
         this.enableBody(true, x, y - this.displayHeight, true, true);
         this._shootTimer.reset(this._shootTimerConfig);
 
-        // Restore health, in case the enemy is reused from the pool, without emitting events
         const health = this.getComponent(Health);
         health?.heal(health!.max, false);
     }
@@ -93,17 +90,21 @@ export default class Enemy extends Entity {
         });
     }
 
-    preUpdate(timeSinceLaunch: number, deltaTime: number) {
-        super.preUpdate(timeSinceLaunch, deltaTime)
-
-        // Destroy entities when out of screen
-        if (this.y > this.scene.cameras.main.height + this.displayHeight) {
-            this.disable();
-        }
-
+    protected moveEnemy(deltaTime: number) {
         if (!this.isTinted)
             this.getComponent(Movement)?.moveVertically(this, deltaTime);
         else
             this.getComponent(Movement)?.moveVertically(this, deltaTime * 0.5);
+    }
+
+    preUpdate(timeSinceLaunch: number, deltaTime: number) {
+        super.preUpdate(timeSinceLaunch, deltaTime);
+
+        if (this.y > this.scene.cameras.main.height + this.displayHeight) {
+            this.disable();
+            return;
+        }
+
+        this.moveEnemy(deltaTime);
     }
 }
